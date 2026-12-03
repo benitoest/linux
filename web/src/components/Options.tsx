@@ -398,13 +398,13 @@ export function NetworkOptions() {
 			<fieldset className="flex flex-col gap-1.5">
 				<legend className="mb-1.5 text-[11.5px] text-faint">Network</legend>
 				<div className="flex flex-wrap gap-x-5 gap-y-1" role="radiogroup" id="opt-net">
-					<Radio id="opt-net-default" name="net" value="default" current={o.net} label="Wisp" />
-					<Radio id="opt-net-custom" name="net" value="custom" current={o.net} label="Wisp, custom servers" />
-					<Radio id="opt-net-off" name="net" value="off" current={o.net} label="Off" />
+					<Radio id="opt-net-default" name="net" value="default" current={o.net} label="BenitoEST.eu" />
+					<Radio id="opt-net-custom" name="net" value="custom" current={o.net} label="Wisp with custom servers" />
+					<Radio id="opt-net-off" name="net" value="off" current={o.net} label="Disabled:(" />
 				</div>
 			</fieldset>
 			{o.net === "default" && (
-				<small className="text-[11.5px] text-faint">Through {__KW_WISP__.length ? "this page's" : "this project's"} Wisp server, which sees the guest's connections.</small>
+				<small className="text-[11.5px] text-faint">Through the BenitoEST 'out' server, which is managed by BenitoEST and therefore could suffer from usage limits if abused, and although we do not check what you do, we CAN'T refuse a lawful order. Service provided by benitoest.eu by Europeans and hosted in European servers.</small>
 			)}
 			<Field label="Wisp servers (comma-separated)" wide id="opt-wisp-row" hidden={o.net !== "custom"}>
 				<input id="opt-wisp" name="wisp" type="text" inputMode="url" placeholder="wss://wisp.example.com/" autoCapitalize="off" autoComplete="off" spellCheck={false}
