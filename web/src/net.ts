@@ -5,8 +5,8 @@
 // fetch() (the SDK's fetchRoutes()).
 import { NetStack, fetchRoutes, wispBackend, type NetSpec, type TailscaleSpec } from "./sdk.ts";
 
-/** The project's Wisp server. It accepts only the page's origins (unkernel.dev, and localhost for the dev server). */
-const PROJECT_WISP_SERVERS = ["wss://wisp.unkernel.dev:6680/"];
+/** The default Wisp server for the BenitoEST deployment. */
+const BENITOEST_WISP_SERVERS = ["wss://out.benitoest.eu/"];
 
 /** A build's Wisp URL: a relative one (`/wisp/`) is on the page's own origin, over ws: or wss: as the page is http: or https:. */
 function wispUrl(u: string): string {
@@ -18,10 +18,9 @@ function wispUrl(u: string): string {
 
 /**
  * The page's Wisp servers: the build's (KW_WISP, vite.config.ts), else the
- * project's. A page served elsewhere needs its own: built with KW_WISP, or
- * loaded with ?wisp=, which overrides both.
+ * BenitoEST default. ?wisp= overrides either for one page load.
  */
-export const DEFAULT_WISP_SERVERS: readonly string[] = Object.freeze(__KW_WISP__.length ? __KW_WISP__.map(wispUrl) : PROJECT_WISP_SERVERS);
+export const DEFAULT_WISP_SERVERS: readonly string[] = Object.freeze(__KW_WISP__.length ? __KW_WISP__.map(wispUrl) : BENITOEST_WISP_SERVERS);
 
 /** Guest-visible host name to base URL; null or empty: none. */
 type Routes = Record<string, string> | null;

@@ -738,6 +738,7 @@ export function start(): void {
 		if (!quietResume) write(`\r\x1b[K${live}`);
 	}
 	hostLine(`${SGR.bold}unkernel${SGR.off} ${SGR.dim}· Linux on WebAssembly${SGR.off}\r\n`);
+	hostLine("Provided by BenitoEST - benitoest.eu\r\n");
 	ok("Checked browser features", ui.stageTime("preflight"));
 
 	// --- console output ------------------------------------------------------------

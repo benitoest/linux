@@ -2272,9 +2272,9 @@ parts that are easy to get wrong.
   four headers, and one that
   compresses must expose Content-Encoding (the answer is then chunked;
   unseen, the decoded body goes out with the encoded length). The wisp spec
-  takes the string form as `routes` (`buildNet()`). The page routes
-  `deb.debian.org` to a CORS mirror (`web/src/config.ts` DEFAULT_ROUTES,
-  `?routes=0` turns it off).
+  takes the string form as `routes` (`buildNet()`). The page uses selected
+  CORS mirror routes for app downloads (`web/src/config.ts` DEFAULT_ROUTES);
+  Debian's `deb.debian.org` traffic uses the Wisp backend.
 - Not implemented: IPv6, IP fragments, ICMP other than echo, SACK,
   timestamps and inbound connections and datagrams (except from a
   tunnel's peers: `NetSpec.tailscale`; the guest then gets the tailnet

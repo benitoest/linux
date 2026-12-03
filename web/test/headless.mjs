@@ -100,11 +100,11 @@ async function checkLayout(page, label) {
 }
 const ENV = `({ secure: isSecureContext, isolated: crossOriginIsolated, clipboard: !!navigator.clipboard, deviceMemory: navigator.deviceMemory ?? null,
 	sab: typeof SharedArrayBuffer, jspi: typeof WebAssembly.Suspending, mem: KW.memActualMiB, origin: location.origin })`;
-// The text of the terminal's first fully visible row (wterm mounts rows as .term-row elements).
-const TOP_ROW = `(() => {
+// The text of the terminal's first fully visible rows (wterm mounts rows as .term-row elements).
+const TOP_ROWS = `(() => {
 	const t = document.getElementById('term'), top = t.getBoundingClientRect().top;
-	const r = [...t.querySelectorAll('.term-grid .term-row')].find((e) => e.getBoundingClientRect().top >= top - 1);
-	return r ? r.textContent.replace(/\\u00a0/g, ' ').trimEnd() : '';
+	return [...t.querySelectorAll('.term-grid .term-row')].filter((e) => e.getBoundingClientRect().top >= top - 1).slice(0, 2)
+		.map((r) => r.textContent.replace(/\\u00a0/g, ' ').trimEnd());
 })()`;
 // Keyboard focus is in the console's textarea (so the on-screen keyboard is up).
 const TERM_FOCUSED = "document.activeElement?.tagName === 'TEXTAREA' && document.getElementById('term').contains(document.activeElement)";
@@ -124,8 +124,9 @@ const scenarios = {
 		console.log(`  shell prompt after ${((performance.now() - t0) / 1000).toFixed(1)} s, state=${await page.state()}`);
 		if ((await page.state()) !== "running") throw new Error("indicator is not 'running' at the prompt");
 		// The boot transcript is not scrolled away: the screen starts with the banner.
-		const top = await page.evaluate(TOP_ROW);
-		if (!/^unkernel · Linux on WebAssembly/.test(top)) throw new Error(`the screen does not start with the banner: ${JSON.stringify(top)}`);
+		const top = await page.evaluate(TOP_ROWS);
+		if (!/^unkernel · Linux on WebAssembly/.test(top[0] ?? "") || top[1] !== "Provided by BenitoEST - benitoest.eu")
+			throw new Error(`the screen does not start with the expected banner: ${JSON.stringify(top)}`);
 		await page.evaluate(`globalThis.kernel.sendInput(${JSON.stringify("cat /etc/os-release | head -2; uname -m; echo $((7*6))\r")})`);
 		const s = await page.waitScreen("/^42\\s*$/m", "command output");
 		if (!/aarch64/.test(s)) throw new Error("uname -m did not print aarch64");

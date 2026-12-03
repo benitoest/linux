@@ -592,9 +592,9 @@ deploying the page needs no kernel toolchain.
   kernel's own memory is not shared). Anything cross-origin that the page
   loads must send CORP or be fetched with CORS (the wallpaper photos);
   WebSockets are exempt.
-- The guest network is Wisp, plus `fetch()` for the plain-HTTP hosts of
-  `DEFAULT_ROUTES` (config.ts: deb.debian.org through the page's CORS
-  mirror, apt.ladybird.org through its /ladybird, and mirror.unkernel.dev
+- The guest network is Wisp (default `wss://out.benitoest.eu/`), plus
+  `fetch()` for the plain-HTTP hosts of `DEFAULT_ROUTES` (config.ts:
+  apt.ladybird.org through its /ladybird, and mirror.unkernel.dev
   itself, whose other paths are asked before the upstreams: /github and
   /ollama (llama.cpp's and Ollama's release files, Ollama's registry) by
   the llama.cpp and Ollama apps' scripts, and /claude, /nodejs, /opencode,
@@ -602,17 +602,16 @@ deploying the page needs no kernel toolchain.
   name resolves to a routed address (it checks nothing against a
   checksum), and /ppa (Launchpad) and /ports (ports.ubuntu.com) by VLC's
   script, where it does too; the Ubuntu app's tarball is the page's own
-  fetch of /ubuntu, VLC's libraries of /ports; `?routes=0` sends the guest's
-  through Wisp too). A page served from an origin outside the
+  fetch of /ubuntu, VLC's libraries of /ports; `?routes=0` sends those
+  requests through Wisp too). A page served from an origin outside the
   Wisp server's allow list needs its own Wisp server (js.md): built with
   `KW_WISP=<url>[,<url>...]` (`vite.config.ts` defines `__KW_WISP__`,
   which `net.ts` makes `DEFAULT_WISP_SERVERS`; a relative URL such as
   `/wisp/` is on the page's own origin, `ws:` or `wss:` as the page is
   `http:` or `https:`), or loaded with `?wisp=`, which overrides it.
-  Without `KW_WISP` the default is the project's server. Debian's route
-  (mirror.unkernel.dev/deb) answered another origin with
-  `Access-Control-Allow-Origin: *` (2026-11-28), so apt needs no build
-  setting of its own. A `ws://`
+  Without `KW_WISP` the default is `out.benitoest.eu`. Debian's
+  `deb.debian.org` traffic goes through the Wisp backend, not a mirror route.
+  A `ws://`
   server is blocked as mixed content on an `https://` page.
 - Tailscale (`?tailscale=1`, off by default; Settings, Network;
   `tailscale.ts`, described at its top): the network becomes a spec with
@@ -1112,9 +1111,8 @@ out, so the guest has the vtest link alone, for comparison.
   a plain `eglinfo` or `glmark2-es2` uses virgl either way; with the
   device `GALLIUM_DRIVER=virpipe LIBGL_ALWAYS_SOFTWARE=1 cmd` runs one
   program on the vtest link. Mesa is not in the image:
-  `sudo apt-get install` it (deb.debian.org goes through the page's
-  CORS mirror). Programs `vm.exec()` starts without a shell do not get the
-  variables.
+  `sudo apt-get install` it (deb.debian.org goes through Wisp). Programs
+  `vm.exec()` starts without a shell do not get the variables.
 - `showGl()` (boot.ts): the Guest GL row says "starting", then, once the
   forwarder is linked, "on, not loaded yet" (`vm.gl.status`) until the
   guest's first GL use, "loading" while it loads, then the WebGL2 renderer
