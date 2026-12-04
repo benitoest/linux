@@ -19,13 +19,14 @@ export type { ThemeInfo, ThemeModule, ThemeParts, WindowTitleProps } from "./typ
 export const OWN_THEME = "unkernel";
 /**
  * The theme of a profile that chose none, by the device (index.html's script
- * decides the same, for the first paint): iOS on an iPhone or iPad (an iPad
- * says Macintosh, with touch points), Android on an Android device, else KDE.
+ * decides the same, for the first paint): iOS on a phone or iPad (an iPad
+ * says Macintosh, with touch points), else unkernel.
  */
 export const DEFAULT_THEME = ((): string => {
 	const ua = navigator.userAgent;
 	if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "ios";
-	return /Android/.test(ua) ? "android" : "kde";
+	if (/Android/.test(ua) && /Mobile|Mobi/i.test(ua)) return "ios";
+	return "unkernel";
 })();
 
 export const THEMES: ThemeInfo[] = [

@@ -147,7 +147,7 @@ async function attachTarget(target, name, { shots } = {}) {
 			const u = new URL(url);
 			if (!u.searchParams.has("worker")) u.searchParams.set("worker", "0");
 			if (!u.searchParams.has("cpus")) u.searchParams.set("cpus", "1");
-			// The page's own desktop theme, which the tests are written against (without a choice the page draws KDE: themes/index.ts).
+			// The page's own desktop theme, which the tests explicitly select (themes/index.ts).
 			if (!u.searchParams.has("desktop")) u.searchParams.set("desktop", "unkernel");
 			return send("Page.navigate", { url: u.href });
 		},
